@@ -13,7 +13,6 @@ import { createUser } from './services/userAPI';
 class App extends React.Component {
   state = {
     nameUser: '',
-    isLoading: false,
   };
 
   onInputChange = ({ target }) => {
@@ -29,12 +28,13 @@ class App extends React.Component {
       await createUser({ name: nameUser });
       this.setState({
         isLoading: false,
+        validUsername: true,
       });
     });
   };
 
   render() {
-    const { nameUser, isLoading } = this.state;
+    const { nameUser, isLoading, validUsername } = this.state;
     return (
       <div className="App">
 
@@ -42,14 +42,15 @@ class App extends React.Component {
           <Route
             exact
             path="/"
-            render={ () => (
-              isLoading ? <Redirect to="/loading" /> : <Login
-                nameUser={ nameUser }
-                isLoading={ isLoading }
-                onInputChange={ this.onInputChange }
-                buttonSaveUser={ this.buttonSaveUser }
-              />) }
-          />
+          >
+            { isLoading ? <p>Carregando...</p> : <Login
+              nameUser={ nameUser }
+              isLoading={ isLoading }
+              onInputChange={ this.onInputChange }
+              buttonSaveUser={ this.buttonSaveUser }
+            /> }
+            { validUsername ? <Redirect to="/search" /> : null}
+          </Route>
           <Route
             exact
             path="/loading"
