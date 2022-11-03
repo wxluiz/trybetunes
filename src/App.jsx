@@ -43,7 +43,7 @@ class App extends React.Component {
             exact
             path="/"
           >
-            { isLoading ? <p>Carregando...</p> : <Login
+            { isLoading ? <Loading /> : <Login
               nameUser={ nameUser }
               isLoading={ isLoading }
               onInputChange={ this.onInputChange }
