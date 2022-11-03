@@ -9,6 +9,7 @@ import { ProfileEdit } from './pages/ProfileEdit';
 import { Search } from './pages/Search';
 import { Loading } from './pages/Loading';
 import { createUser } from './services/userAPI';
+import './App.css';
 
 class App extends React.Component {
   state = {

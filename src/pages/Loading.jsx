@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 
 export class Loading extends Component {
   render() {
-    return <h2>Carregando...</h2>;
+    return <h3>Carregando...</h3>;
   }
 }
 
