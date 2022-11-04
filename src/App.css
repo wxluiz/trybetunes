@@ -4,12 +4,12 @@
 }
 
 body {
-  background-color: grey;
+  background-color: #232325;
 }
 
 .header {
   align-items: center;
-  background-color: aquamarine;
+  background-color: #7474a4;
   display: flex;
   height: 50px;
 }
@@ -39,4 +39,39 @@ body {
   color: white;
   height: 30px;
   margin-top: 30px;
+}
+
+.albuns {
+  margin-top: 30px;
+}
+
+.album-list {
+  background-color: #292929;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin-left: 40px;
+  margin-right: 40px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.album-card {
+  background-color: #0e0d0d;
+  border-radius: 10px;
+  color: white;
+  margin-bottom: 10px;
+  margin-right: 20px;
+  margin-top: 20px;
+  width: 140px;
+}
+
+.album-image {
+  width: 140px;
+}
+
+p {
+  color: white;
+  text-align: center;
 }
