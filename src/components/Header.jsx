@@ -21,14 +21,15 @@ export class Header extends Component {
     const { loading, username } = this.state;
     return (
       <header className="header" data-testid="header-component">
-
-        {loading ? <Loading />
-          : <h4 className="nome" data-testid="header-user-name">{ username }</h4> }
+        <div className="nome">
+          {loading ? <Loading />
+            : <h4 data-testid="header-user-name">{ username }</h4> }
+        </div>
 
         <Link
           data-testid="link-to-search"
           to="/search"
-          className="link"
+          className="link um"
         >
           Search
         </Link>

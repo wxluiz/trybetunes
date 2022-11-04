@@ -14,6 +14,7 @@ import './App.css';
 class App extends React.Component {
   state = {
     nameUser: '',
+    searchMusic: '',
   };
 
   onInputChange = ({ target }) => {
@@ -35,7 +36,7 @@ class App extends React.Component {
   };
 
   render() {
-    const { nameUser, isLoading, validUsername } = this.state;
+    const { nameUser, isLoading, validUsername, searchMusic } = this.state;
     return (
       <div className="App">
 
@@ -57,7 +58,16 @@ class App extends React.Component {
             path="/loading"
             render={ () => <Loading isLoading={ isLoading } /> }
           />
-          <Route exact path="/search" component={ Search } />
+          <Route
+            exact
+            path="/search"
+            render={ () => (
+              <Search
+                onInputChange={ this.onInputChange }
+                searchMusic={ searchMusic }
+              />
+            ) }
+          />
           <Route exact path="/album/:id" component={ Album } />
           <Route exact path="/favorites" component={ Favorites } />
           <Route exact path="/profile" component={ Profile } />

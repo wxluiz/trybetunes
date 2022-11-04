@@ -16,9 +16,27 @@ body {
 
 .nome {
   margin-left: 10px;
-  margin-right: 380px;
+  width: 400px;
 }
 
 .link {
   margin-right: 130px;
+}
+
+.form-Search {
+  display: flex;
+  justify-content: center;
+}
+
+.input-Search {
+  margin-top: 30px;
+  width: 40%;
+}
+
+.search-button {
+  background-color: blue;
+  border-radius: 5px;
+  color: white;
+  height: 30px;
+  margin-top: 30px;
 }
