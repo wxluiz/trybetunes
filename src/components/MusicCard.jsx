@@ -8,7 +8,7 @@ export class MusicCard extends Component {
       previewUrl,
       trackId,
       onInputChange,
-      musicsCheck,
+      checked,
     } = this.props;
     return (
       <div>
@@ -26,7 +26,7 @@ export class MusicCard extends Component {
             name={ trackName }
             data-testid={ `checkbox-music-${trackId}` }
             onChange={ onInputChange }
-            checked={ musicsCheck }
+            checked={ checked }
           />
         </label>
 
@@ -40,7 +40,7 @@ MusicCard.propTypes = {
   previewUrl: PropTypes.string.isRequired,
   trackId: PropTypes.number.isRequired,
   onInputChange: PropTypes.func.isRequired,
-  musicsCheck: PropTypes.bool.isRequired,
+  checked: PropTypes.bool.isRequired,
 };
 
 export default MusicCard;
