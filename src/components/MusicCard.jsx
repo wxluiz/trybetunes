@@ -6,19 +6,30 @@ export class MusicCard extends Component {
     const {
       trackName,
       previewUrl,
+      trackId,
+      onInputChange,
+      musicsCheck,
     } = this.props;
     return (
       <div>
         <span>{ trackName }</span>
-        <span>
-          <audio data-testid="audio-component" src={ previewUrl } controls>
-            <track kind="captions" />
-            O seu navegador não suporta o elemento
-            {' '}
-            {' '}
-            <code>audio</code>
-          </audio>
-        </span>
+
+        <audio data-testid="audio-component" src={ previewUrl } controls>
+          <track kind="captions" />
+          <code>audio</code>
+        </audio>
+
+        <label htmlFor={ trackId }>
+          <input
+            type="checkbox"
+            id={ trackId }
+            name={ trackName }
+            data-testid={ `checkbox-music-${trackId}` }
+            onChange={ onInputChange }
+            checked={ musicsCheck }
+          />
+        </label>
+
       </div>
     );
   }
@@ -27,6 +38,9 @@ export class MusicCard extends Component {
 MusicCard.propTypes = {
   trackName: PropTypes.string.isRequired,
   previewUrl: PropTypes.string.isRequired,
+  trackId: PropTypes.number.isRequired,
+  onInputChange: PropTypes.func.isRequired,
+  musicsCheck: PropTypes.bool.isRequired,
 };
 
 export default MusicCard;
