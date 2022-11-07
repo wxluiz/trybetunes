@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { Header } from '../components/Header';
 import getMusics from '../services/musicsAPI';
 import { MusicCard } from '../components/MusicCard';
-import { addSong, getFavoriteSongs } from '../services/favoriteSongsAPI';
+import { addSong, getFavoriteSongs, removeSong } from '../services/favoriteSongsAPI';
 import { Loading } from './Loading';
 
 export class Album extends Component {
@@ -58,6 +58,14 @@ export class Album extends Component {
         const musicas = albumInfo.slice(1);
         const saveSong = musicas.find((musica) => musica.trackId === (+id));
         await addSong(saveSong);
+        this.setState({ loading: false });
+      });
+    } else {
+      this.setState({ loading: true }, async () => {
+        const { albumInfo } = this.state;
+        const musicas = albumInfo.slice(1);
+        const remove = musicas.find((musica) => musica.trackId === (+id));
+        await removeSong(remove);
         this.setState({ loading: false });
       });
     }
